@@ -1,3 +1,3 @@
 # İz Dükkanı
 
-izdukkani.xyz
+https://izdukkani.xyz — kişiye özel hediyeler ve promosyon ürünleri.
