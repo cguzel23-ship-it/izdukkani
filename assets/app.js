@@ -47,9 +47,45 @@ function urun(p){
  var inf=p.info.length?'<div class="kutu"><h2>Ürün bilgisi</h2><ul class="bilgi">'+p.info.map(function(x){return '<li>'+e(x)+'</li>';}).join('')+'</ul></div>':'';
  var sim=P.filter(function(q){return q.s!==p.s&&(q.ch||q.pa)===(p.ch||p.pa);}).slice(0,8);
  title(p.a+' ('+p.k+') – İsim/Logo Kazımalı | İz Dükkanı',p.a+' — ürün kodu '+p.k+'. İsim ve logo kazıma ile kişiye özel.');
- return kirinti(cc.concat([[p.a,null]]))+'<section class="kap urun"><div class="u-gorsel"><div class="ana-gorsel"><img id="anaGorsel" src="'+e(im[0])+'" alt="'+e(p.a)+'" referrerpolicy="no-referrer" onerror="this.src=\'/assets/logo.png\'"></div>'+th+'</div><div class="u-detay"><a class="u-kat" href="'+last[1]+'">'+e(last[0])+'</a><h1>'+e(p.a)+'</h1><div class="u-kod">Ürün kodu: <b>'+e(p.k)+'</b></div>'+price+'<div class="u-btnlar"><a class="btn btn-wa btn-buyuk" href="'+wal('Merhaba, '+p.a+' (ürün kodu '+p.k+') için sipariş/bilgi istiyorum. Kazınacak isim/logo: ')+'" target="_blank" rel="noopener">'+IC.wa+' WhatsApp ile sipariş ver</a></div><p class="u-not">İsim, tarih ya da logo kazıma yapılır. Tek adet ve toplu sipariş için yazın; kazıma önizlemesini sipariş öncesi gönderiyoruz.</p>'+st+inf+'</div></section>'
+ return kirinti(cc.concat([[p.a,null]]))+'<section class="kap urun"><div class="u-gorsel"><div class="ana-gorsel"><img id="anaGorsel" src="'+e(im[0])+'" alt="'+e(p.a)+'" referrerpolicy="no-referrer" onerror="this.src=\'/assets/logo.png\'"></div>'+th+'</div><div class="u-detay"><a class="u-kat" href="'+last[1]+'">'+e(last[0])+'</a><h1>'+e(p.a)+'</h1><div class="u-kod">Ürün kodu: <b>'+e(p.k)+'</b></div>'+price+ozel(p)+st+inf+'</div></section>'
  +(sim.length?'<section class="kap bolum"><div class="bolum-bas"><h2>Benzer Ürünler</h2><a class="tumu" href="'+last[1]+'">Tümü '+IC.right+'</a></div>'+izgara(sim)+'</section>':'');
 }
+
+// ---- sepet ----
+var SK='izd_sepet';
+function sepetAl(){try{return JSON.parse(localStorage.getItem(SK)||'[]');}catch(x){return [];}}
+function sepetYaz(a){try{localStorage.setItem(SK,JSON.stringify(a));}catch(x){alertBox('Logo dosyası çok büyük; daha küçük bir görsel deneyin.');return false;}sayac();return true;}
+function sayac(){var n=sepetAl().reduce(function(t,i){return t+i.adet;},0);document.querySelectorAll('[data-sepet-sayi]').forEach(function(el){el.textContent=n;el.hidden=!n;});}
+function alertBox(m){var d=document.createElement('div');d.className='bildirim';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove();},3500);}
+function ozel(p){
+ return '<form class="kutu ozel" data-ozel="'+e(p.s)+'"><h2>Kişiselleştir</h2>'
+ +'<label class="alan"><span>Ürünün üzerine yazılacak yazı</span><textarea name="yazi" rows="2" maxlength="120" placeholder="Örn: Ayşe Yılmaz · 2027 · İyi ki varsın"></textarea><small>İsim, tarih ya da kısa bir not. Boş bırakabilirsiniz.</small></label>'
+ +'<label class="alan"><span>Logo / görsel (isteğe bağlı)</span><input type="file" name="logo" accept="image/*"><small>PNG ya da JPG. Firma logosu, imza, çizim…</small></label>'
+ +'<div class="logo-onizle" hidden><img alt="Logo önizleme"><button type="button" data-logo-sil>Kaldır</button></div>'
+ +'<div class="adet-satir"><label class="alan alan-adet"><span>Adet</span><input type="number" name="adet" min="1" value="1" inputmode="numeric"></label>'
+ +(p.f?'<div class="ara-toplam" data-ara>'+fy(p.f)+' <small>+ KDV</small></div>':'')+'</div>'
+ +'<div class="u-btnlar"><button type="submit" class="btn btn-ana btn-buyuk">Sepete ekle</button><a class="btn btn-wa btn-buyuk" href="'+wal('Merhaba, '+p.a+' (ürün kodu '+p.k+') hakkında bilgi almak istiyorum.')+'" target="_blank" rel="noopener">'+IC.wa+' Soru sor</a></div>'
+ +'<p class="u-not">Kazıma önizlemesini sipariş öncesi WhatsApp\'tan gönderiyoruz; onayınız olmadan üretime geçmiyoruz.</p></form>';
+}
+function kucult(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=600,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h));var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.82));};im.onerror=function(){cb(null);};im.src=r.result;};r.readAsDataURL(file);}
+function dataFile(d,ad){var b=atob(d.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new File([a],ad,{type:'image/jpeg'});}
+function sepetSayfa(){
+ title('Sepetim | İz Dükkanı');var L=sepetAl();
+ if(!L.length)return kirinti([['Sepetim',null]])+'<section class="kap bolum ilk"><h1>Sepetim</h1><p>Sepetiniz boş.</p><a class="btn btn-ana" href="/urunler/">Ürünlere göz at</a></section>';
+ var top=0,eksik=false;
+ var rows=L.map(function(it,i){var p=BY[it.s];if(!p)return '';var t=p.f?Number(p.f)*it.adet:0;if(p.f)top+=t;else eksik=true;
+  return '<div class="sp-satir"><a href="/urun/'+p.s+'/" class="sp-gorsel"><img src="'+e(p.im[0]||'/assets/logo.png')+'" alt="" referrerpolicy="no-referrer"></a><div class="sp-bilgi"><a href="/urun/'+p.s+'/" class="sp-ad">'+e(p.a)+'</a><div class="kart-kod">'+e(p.k)+'</div>'
+  +(it.yazi?'<div class="sp-yazi">Yazı: <b>'+e(it.yazi)+'</b></div>':'')+(it.logo?'<div class="sp-logo"><img src="'+it.logo+'" alt="Logo"><span>Logo eklendi</span></div>':'')
+  +'<div class="sp-alt"><label>Adet <input type="number" min="1" value="'+it.adet+'" data-adet="'+i+'"></label><button type="button" class="sp-sil" data-sil="'+i+'">Sil</button></div></div><div class="sp-fiyat">'+(p.f?fy(t)+' <small>+ KDV</small>':'<small>Fiyat sorulacak</small>')+'</div></div>';}).join('');
+ var logolu=L.some(function(i){return i.logo;});
+ return kirinti([['Sepetim',null]])+'<section class="kap bolum ilk"><h1>Sepetim</h1><div class="sepet">'+rows+'</div>'
+ +'<div class="kutu sp-toplam"><div class="sp-t-satir"><span>Ara toplam</span><b>'+fy(top)+' + KDV</b></div><div class="sp-t-satir"><span>KDV (%20)</span><b>'+fy(top*0.2)+'</b></div><div class="sp-t-satir sp-genel"><span>Toplam</span><b>'+fy(top*1.2)+'</b></div>'+(eksik?'<p class="u-not">Fiyatı belirtilmeyen ürünlerin fiyatını WhatsApp\'tan iletiyoruz.</p>':'')
+ +'<label class="alan"><span>Adınız</span><input name="ad" data-musteri="ad" placeholder="Ad Soyad"></label><label class="alan"><span>Not (isteğe bağlı)</span><textarea data-musteri="not" rows="2" placeholder="Teslim tarihi, adres ilçesi, renk tercihi…"></textarea></label>'
+ +'<button type="button" class="btn btn-wa btn-buyuk tam" data-siparis>'+IC.wa+' Siparişi WhatsApp ile gönder</button>'
+ +(logolu?'<button type="button" class="btn btn-acik btn-buyuk tam" data-logolari-paylas>Logoları WhatsApp\'a gönder</button><p class="u-not">Logolar mesaja otomatik eklenemiyor. Siparişi gönderdikten sonra bu düğmeyle logoları da aynı sohbete paylaşın.</p>':'')
+ +'</div></section>';
+}
+
 function bul(q){q=norm(q).trim();if(!q)return [];var t=q.split(/\s+/);return P.filter(function(p){var h=norm(p.a+' '+p.k+' '+(p.ch||p.pa));return t.every(function(w){return h.indexOf(w)>-1;});}).sort(function(a,b){return (norm(a.k)===q?0:1)-(norm(b.k)===q?0:1);});}
 function ara(){var q=new URLSearchParams(location.search).get('q')||'';document.querySelectorAll('[data-arama] input').forEach(function(i){i.value=q;});var s=bul(q);title('Ürün Ara | İz Dükkanı');
  return kirinti([['Arama',null]])+'<section class="kap bolum ilk"><div class="bolum-bas"><div><h1>'+(q?'“'+e(q)+'” için sonuçlar':'Arama')+'</h1><p class="alt-baslik">'+s.length+' ürün</p></div></div>'+(s.length?izgara(s):'<p>Eşleşen ürün bulunamadı. <a class="tumu" href="/urunler/">Tüm ürünler</a></p>')+'</section>';}
@@ -63,6 +99,7 @@ function rota(){
  else if(path==='/yeni-urunler/')h=liste('Yeni Eklenenler','Kataloğa son eklenen ürünler.',P.slice().sort(function(a,b){return b.n-a.n;}).slice(0,60),[['Yeni Eklenenler',null]]);
  else if(path==='/ara/')h=ara();
  else if(path==='/iletisim/')h=iletisim();
+ else if(path==='/sepet/')h=sepetSayfa();
  else if((m=path.match(/^\/kategori\/([^\/]+)\/$/))){var c=catBySlug(m[1]);
    if(!c)h=bulunamadi();
    else if(c.parent)h=liste(c.name,inCat(c.name).length+' ürün',inCat(c.name),[[c.parent[0],'/kategori/'+c.parent[1]+'/'],[c.name,null]]);
@@ -80,6 +117,26 @@ function bagla(){
    if(sel.value==='fz')a.sort(function(x,y){var X=fv(x),Y=fv(y);return (Y===Infinity?-1:Y)-(X===Infinity?-1:X);});
    if(sel.value==='ad')a.sort(function(x,y){return x.querySelector('.kart-ad').textContent.localeCompare(y.querySelector('.kart-ad').textContent,'tr');});
    a.forEach(function(k){liste.appendChild(k);});});}
+ 
+ var f=app.querySelector('[data-ozel]');
+ if(f){var logo=null,pv=f.querySelector('.logo-onizle'),p=BY[f.getAttribute('data-ozel')];
+  f.logo.addEventListener('change',function(){var fl=f.logo.files[0];if(!fl)return;kucult(fl,function(d){if(!d){alertBox('Görsel okunamadı.');return;}logo=d;pv.querySelector('img').src=d;pv.hidden=false;});});
+  pv.querySelector('[data-logo-sil]').addEventListener('click',function(){logo=null;f.logo.value='';pv.hidden=true;});
+  var ara=f.querySelector('[data-ara]');f.adet.addEventListener('input',function(){var n=Math.max(1,parseInt(f.adet.value)||1);if(ara&&p.f)ara.innerHTML=fy(Number(p.f)*n)+' <small>+ KDV</small>';});
+  f.addEventListener('submit',function(ev){ev.preventDefault();var L=sepetAl();L.push({s:p.s,yazi:f.yazi.value.trim(),logo:logo,adet:Math.max(1,parseInt(f.adet.value)||1)});
+   if(sepetYaz(L)){alertBox('Sepete eklendi');var b=f.querySelector('[type=submit]');b.textContent='Sepete eklendi ✓ Sepete git';b.type='button';b.onclick=function(){history.pushState(null,'','/sepet/');rota();window.scrollTo(0,0);};}});}
+ app.querySelectorAll('[data-adet]').forEach(function(inp){inp.addEventListener('change',function(){var L=sepetAl();L[+inp.getAttribute('data-adet')].adet=Math.max(1,parseInt(inp.value)||1);sepetYaz(L);rota();});});
+ app.querySelectorAll('[data-sil]').forEach(function(b){b.addEventListener('click',function(){var L=sepetAl();L.splice(+b.getAttribute('data-sil'),1);sepetYaz(L);rota();});});
+ var sb=app.querySelector('[data-siparis]');
+ if(sb)sb.addEventListener('click',function(){var L=sepetAl(),top=0,m=['Merhaba, İz Dükkanı sitesinden sipariş vermek istiyorum.',''];
+  L.forEach(function(it,i){var p=BY[it.s];if(!p)return;var t=p.f?Number(p.f)*it.adet:0;top+=t;m.push((i+1)+') '+p.a+' ('+p.k+') x '+it.adet+(p.f?' = '+fy(t)+' + KDV':' (fiyat sorulacak)'));if(it.yazi)m.push('   Yazı: '+it.yazi);if(it.logo)m.push('   Logo: var (ayrıca gönderiyorum)');});
+  m.push('');m.push('Toplam: '+fy(top)+' + KDV = '+fy(top*1.2));var ad=app.querySelector('[data-musteri=ad]').value.trim(),nt=app.querySelector('[data-musteri=not]').value.trim();if(ad)m.push('Ad: '+ad);if(nt)m.push('Not: '+nt);
+  window.open(wal(m.join('\n')),'_blank');});
+ var lp=app.querySelector('[data-logolari-paylas]');
+ if(lp)lp.addEventListener('click',function(){var L=sepetAl(),fs=[];L.forEach(function(it,i){if(it.logo)fs.push(dataFile(it.logo,'logo_'+(i+1)+'_'+(BY[it.s]?BY[it.s].k:'')+'.jpg'));});
+  if(navigator.canShare&&navigator.canShare({files:fs})){navigator.share({files:fs,text:'İz Dükkanı sipariş logoları'}).catch(function(){});}
+  else{fs.forEach(function(fl){var a=document.createElement('a');a.href=URL.createObjectURL(fl);a.download=fl.name;a.click();});alertBox('Logolar indirildi; WhatsApp sohbetine ekleyin.');}});
+
  app.querySelectorAll('[data-gorsel]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('anaGorsel').src=b.getAttribute('data-gorsel');});});
 }
 // SPA link handling
@@ -99,5 +156,5 @@ document.querySelectorAll('[data-arama]').forEach(function(f){
   kutu.innerHTML=s.length?s.map(function(p){return '<a href="/urun/'+p.s+'/"><img src="'+e(p.im[0]||'/assets/logo.png')+'" alt="" referrerpolicy="no-referrer"><span class="o-ad">'+e(p.a)+'<span class="o-kod">'+e(p.k)+'</span></span><span class="o-f">'+(p.f?fy(p.f)+' + KDV':'')+'</span></a>';}).join('')+'<a class="o-tum" href="/ara/?q='+encodeURIComponent(inp.value)+'">Tüm sonuçları gör</a>':'<p class="o-bos">Eşleşen ürün bulunamadı.</p>';kutu.hidden=false;},200);});
  document.addEventListener('click',function(ev){if(!f.contains(ev.target)||ev.target.closest('.oneri a'))kutu.hidden=true;});
 });
-fetch('/assets/veri.json').then(function(r){return r.json();}).then(function(d){V=d;WA=d.wa||WA;P=d.p.map(obj);P.forEach(function(p){BY[p.s]=p;});rota();});
+fetch('/assets/veri.json').then(function(r){return r.json();}).then(function(d){V=d;WA=d.wa||WA;P=d.p.map(obj);P.forEach(function(p){BY[p.s]=p;});rota();sayac();});
 })();
