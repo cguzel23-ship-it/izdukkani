@@ -23,12 +23,16 @@ function title(t,d){document.title=t;var m=document.querySelector('meta[name=des
 function inCat(name){return P.filter(function(p){return p.pa===name||p.ch===name;});}
 function catBySlug(s){for(var i=0;i<V.tree.length;i++){var c=V.tree[i];if(c[1]===s)return {name:c[0],subs:c[2]};for(var j=0;j<c[2].length;j++)if(c[2][j][1]===s)return {name:c[2][j][0],parent:c};}return null;}
 
+
+var YB_KOD=['603','5341','12190','5312','2027','7326','7321','8890'];
+var YB_KELIME=['termos','kupa','fincan','kalem set','hediyelik','set','ajanda','saat','powerbank','hoparlör','çakı','cüzdan','kartvizitlik'];
+function yilbasi(){var a=P.filter(function(p){return YB_KOD.indexOf(p.k)>-1;});var b=P.filter(function(p){if(a.indexOf(p)>-1||!p.f)return false;var h=norm(p.a+' '+(p.ch||p.pa));return YB_KELIME.some(function(w){return h.indexOf(norm(w))>-1;});});b.sort(function(x,y){return y.n-x.n;});return a.concat(b);}
 function ana(){
  var newest=P.slice().sort(function(a,b){return b.n-a.n;});
  var heroK=['603','5341','12190','5312','2027','7326','7321','8890'];var hero=P.filter(function(p){return heroK.indexOf(p.k)>-1;}).slice(0,6);if(hero.length<4)hero=newest.slice(0,6);
  title('İz Dükkanı | Kişiye Özel Hediyeler ve Promosyon Ürünleri');
- return '<section class="kap hero"><div class="hero-metin"><span class="rozet">Kişiye özel · Promosyon · Kurumsal</span><h1>İsminizi ya da logonuzu taşıyan hediyeler</h1><p>Termos, kalem seti, ajanda, powerbank ve daha fazlası. Sevdikleriniz için tek adet, firmanız için toplu sipariş. Lazer kazıma ile kalıcı.</p><div class="hero-btn"><a class="btn btn-ana" href="/urunler/">Ürünleri incele</a><a class="btn btn-wa" href="'+wal('Merhaba, kişiye özel ürün siparişi vermek istiyorum.')+'" target="_blank" rel="noopener">'+IC.wa+' WhatsApp\'tan sor</a></div></div><div class="hero-kolaj">'+hero.map(function(p){return '<img src="'+e(p.im[0])+'" alt="" referrerpolicy="no-referrer">';}).join('')+'</div></section>'
- +'<section class="kap bolum"><div class="bolum-bas"><h2>Ürün Grupları</h2><a href="/urunler/" class="tumu">Tüm ürünler '+IC.right+'</a></div><div class="gruplar">'+V.tiles.map(function(t){return '<a class="grup" href="/kategori/'+t[1]+'/"><span class="grup-gorsel"><img src="'+e(t[2])+'" alt="'+e(t[0])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"></span><span class="grup-ad">'+e(t[0])+'</span><span class="grup-sayi">'+t[3]+' ürün</span></a>';}).join('')+'</div></section>'
+ return '<section class="kap hero yb-hero"><span class="yb-susler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div class="hero-metin"><span class="rozet">🎄 Yılbaşı 2027 · İsim kazımalı hediyeler</span><h1>Bu yılbaşı, ismiyle kalıcı bir hediye</h1><p>Termos, kalem seti, ajanda, fincan seti ve daha fazlası. Sevdikleriniz için tek adet, ekibiniz için toplu sipariş. Erken sipariş verin, yılbaşından önce kapınızda olsun.</p><div class="hero-btn"><a class="btn btn-ana" href="/urunler/">Ürünleri incele</a><a class="btn btn-wa" href="'+wal('Merhaba, kişiye özel ürün siparişi vermek istiyorum.')+'" target="_blank" rel="noopener">'+IC.wa+' WhatsApp\'tan sor</a></div></div><div class="hero-kolaj">'+hero.map(function(p){return '<img src="'+e(p.im[0])+'" alt="" referrerpolicy="no-referrer">';}).join('')+'</div></section>'
+ +'<section class="kap bolum yb-bolum"><div class="bolum-bas"><div><h2>🎁 Yılbaşı Hediyeleri</h2><p class="alt-baslik">Anneye, babaya, öğretmene, ekibe… İsmini kazıyalım.</p></div><a href="/yilbasi/" class="tumu">Tümü '+IC.right+'</a></div>'+izgara(yilbasi().slice(0,12))+'</section>'+'<section class="kap bolum"><div class="bolum-bas"><h2>Ürün Grupları</h2><a href="/urunler/" class="tumu">Tüm ürünler '+IC.right+'</a></div><div class="gruplar">'+V.tiles.map(function(t){return '<a class="grup" href="/kategori/'+t[1]+'/"><span class="grup-gorsel"><img src="'+e(t[2])+'" alt="'+e(t[0])+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"></span><span class="grup-ad">'+e(t[0])+'</span><span class="grup-sayi">'+t[3]+' ürün</span></a>';}).join('')+'</div></section>'
  +'<section class="kap bolum"><div class="bolum-bas"><div><h2>Yeni Eklenenler</h2><p class="alt-baslik">Kataloğa son eklenen ürünler.</p></div><a href="/yeni-urunler/" class="tumu">Tümü '+IC.right+'</a></div>'+izgara(newest.slice(0,12))+'</section>'
  +'<section class="kap ozellikler"><div class="ozellik"><span class="oz-ikon">'+IC.tag+'</span><h3>İsim ve logo kazıma</h3><p>Ürünler isminiz, tarihiniz ya da firma logonuzla hazırlanır.</p></div><div class="ozellik"><span class="oz-ikon">'+IC.gift+'</span><h3>Tek adet de olur</h3><p>Bireysel hediyeden firma toplu siparişine kadar.</p></div><div class="ozellik"><span class="oz-ikon">'+IC.box+'</span><h3>Güncel stok</h3><p>Renk ve stok bilgisi ürün sayfasında.</p></div><div class="ozellik"><span class="oz-ikon">'+IC.chat+'</span><h3>Hızlı bilgi</h3><p>Ürün sayfasından WhatsApp ile sorun.</p></div></section>';
 }
@@ -100,6 +104,7 @@ function rota(){
  else if(path==='/ara/')h=ara();
  else if(path==='/iletisim/')h=iletisim();
  else if(path==='/sepet/')h=sepetSayfa();
+ else if(path==='/yilbasi/')h=liste('Yılbaşı Hediyeleri','İsim ve logo kazımalı yılbaşı hediyeleri',yilbasi(),[['Yılbaşı Hediyeleri',null]]);
  else if((m=path.match(/^\/kategori\/([^\/]+)\/$/))){var c=catBySlug(m[1]);
    if(!c)h=bulunamadi();
    else if(c.parent)h=liste(c.name,inCat(c.name).length+' ürün',inCat(c.name),[[c.parent[0],'/kategori/'+c.parent[1]+'/'],[c.name,null]]);
@@ -156,5 +161,10 @@ document.querySelectorAll('[data-arama]').forEach(function(f){
   kutu.innerHTML=s.length?s.map(function(p){return '<a href="/urun/'+p.s+'/"><img src="'+e(p.im[0]||'/assets/logo.png')+'" alt="" referrerpolicy="no-referrer"><span class="o-ad">'+e(p.a)+'<span class="o-kod">'+e(p.k)+'</span></span><span class="o-f">'+(p.f?fy(p.f)+' + KDV':'')+'</span></a>';}).join('')+'<a class="o-tum" href="/ara/?q='+encodeURIComponent(inp.value)+'">Tüm sonuçları gör</a>':'<p class="o-bos">Eşleşen ürün bulunamadı.</p>';kutu.hidden=false;},200);});
  document.addEventListener('click',function(ev){if(!f.contains(ev.target)||ev.target.closest('.oneri a'))kutu.hidden=true;});
 });
+
+(function kar(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.createElement('canvas');c.className='kar';document.body.appendChild(c);var x=c.getContext('2d'),W,H,F=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;}rs();addEventListener('resize',rs);
+var n=Math.min(60,Math.round(innerWidth/18));for(var i=0;i<n;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,s:.3+Math.random()*.9,d:Math.random()*6});
+(function t(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';x.shadowColor='rgba(180,200,230,.9)';x.shadowBlur=3;F.forEach(function(f){f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.4;if(f.y>H){f.y=-5;f.x=Math.random()*W;}x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill();});requestAnimationFrame(t);})();})();
 fetch('/assets/veri.json').then(function(r){return r.json();}).then(function(d){V=d;WA=d.wa||WA;P=d.p.map(obj);P.forEach(function(p){BY[p.s]=p;});rota();sayac();});
 })();

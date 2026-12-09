@@ -181,3 +181,26 @@ h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
 .sp-t-satir{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
 .sp-genel{border-top:1px solid var(--z200);margin-top:4px;padding-top:10px;font-size:18px}
 .btn.tam{width:100%;margin-top:12px}
+/* ---- Yılbaşı teması ---- */
+.yb-serit{background:linear-gradient(90deg,#0f5132,#b8000c,#0f5132);color:#fff;font-size:13px;font-weight:600;text-align:center;padding:8px 12px}
+.yb-serit a{text-decoration:underline;margin-left:6px;white-space:nowrap}
+.yb-isiklar{position:absolute;left:0;right:0;bottom:-9px;height:12px;pointer-events:none;background:
+ radial-gradient(circle at 10px 6px,#ffd84d 0 3px,transparent 4px) 0 0/80px 12px repeat-x,
+ radial-gradient(circle at 30px 6px,#e30613 0 3px,transparent 4px) 0 0/80px 12px repeat-x,
+ radial-gradient(circle at 50px 6px,#1faa59 0 3px,transparent 4px) 0 0/80px 12px repeat-x,
+ radial-gradient(circle at 70px 6px,#4da3ff 0 3px,transparent 4px) 0 0/80px 12px repeat-x;animation:yb-isil 1.6s steps(2) infinite;filter:drop-shadow(0 0 3px rgba(255,216,77,.7))}
+@keyframes yb-isil{50%{opacity:.55}}
+.baslik{position:sticky}
+.yb-hero{position:relative;background:linear-gradient(135deg,#0f3d2e 0%,#14532d 45%,#7f1d1d 100%)!important;color:#fff}
+.yb-hero h1{color:#fff!important}
+.yb-hero p{color:#e7f5ec!important}
+.yb-hero .rozet{color:#b8000c}
+.yb-hero .hero-kolaj img{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.yb-susler{position:absolute;top:0;right:8%;display:flex;gap:28px;pointer-events:none}
+.yb-susler i{position:relative;display:block;width:2px;background:rgba(255,255,255,.5)}
+.yb-susler i::after{content:"";position:absolute;left:-11px;bottom:-22px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8 0 3px,transparent 4px),var(--c,#e30613);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.yb-susler i:nth-child(1){height:30px;--c:#e30613}.yb-susler i:nth-child(2){height:60px;--c:#f5c542}.yb-susler i:nth-child(3){height:20px;--c:#e30613}.yb-susler i:nth-child(4){height:48px;--c:#d9d9d9}.yb-susler i:nth-child(5){height:36px;--c:#f5c542}
+@media(max-width:700px){.yb-susler{right:4%;gap:18px}.yb-susler i:nth-child(n+4){display:none}}
+.yb-bolum{background:linear-gradient(180deg,#fff5f5,#f0fdf4);border-radius:28px;padding:24px 16px}
+@media(min-width:640px){.yb-bolum{padding:28px}}
+.kar{position:fixed;inset:0;pointer-events:none;z-index:25}
