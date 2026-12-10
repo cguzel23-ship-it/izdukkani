@@ -204,3 +204,38 @@ h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
 .yb-bolum{background:linear-gradient(180deg,#fff5f5,#f0fdf4);border-radius:28px;padding:24px 16px}
 @media(min-width:640px){.yb-bolum{padding:28px}}
 .kar{position:fixed;inset:0;pointer-events:none;z-index:25}
+/* ---- Yeni marka teması (krem / kahve / altın) ---- */
+:root{--marka:#a3161d;--marka-k:#7f0f14;--marka-50:#fbeee4;--krem:#f6e7d6;--krem2:#fbf3ea;--kahve:#4a1e08;--kahve2:#7a3d16;--altin:#c99a45;--cizgi:#ead3bb}
+body{background:var(--krem2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");color:var(--kahve)}
+h1,h2,h3,.kart-ad,.sp-ad,.grup-ad{color:var(--kahve)}
+.baslik{background:rgba(246,231,214,.97);border-bottom:1px solid var(--cizgi)}
+.logo img{height:58px;border-radius:10px}
+@media(min-width:640px){.logo img{height:72px}}
+.ustbar{background:var(--kahve);color:#ecd9c2}
+.arama input{background:#fffaf4;border-color:var(--cizgi)}
+.kart,.grup,.kutu,.sp-satir,.ozellik,.cip,.ana-gorsel,.kucukler button{background:#fffaf4;border-color:var(--cizgi)}
+.kart:hover,.grup:hover,.cip:hover{border-color:var(--altin)}
+.kart-gorsel,.grup-gorsel{background:#fff}
+.kart-kod,.alt-baslik,.u-kod{color:#8a6a55}
+.tumu,.u-kat{color:var(--kahve2)}
+.btn-ana{background:var(--marka)}
+.btn-acik{background:#fffaf4;border-color:var(--cizgi);color:var(--kahve)}
+.oz-ikon{background:#f3e2cc;color:var(--kahve2)}
+.ozellik{background:var(--krem)}
+.u-not{background:#f6e4d2;color:var(--kahve2)}
+.rozet{color:var(--kahve2);border:1px solid var(--altin)}
+.kirinti span:last-child{color:var(--kahve)}
+.alt{background:var(--kahve);color:#e3cbb1}
+.alt-son{border-color:#6a3417}
+.alt-marka img{border-radius:999px;padding:0;height:96px;width:96px;box-shadow:0 0 0 3px var(--altin)}
+/* yılbaşı öğelerini yeni renklere uydur */
+.yb-serit{background:linear-gradient(90deg,var(--kahve),#8a1a16,var(--kahve));color:#f6e7d6}
+.yb-hero{background:radial-gradient(circle at 85% 20%,rgba(201,154,69,.35),transparent 45%),linear-gradient(135deg,#3b1706 0%,#5e260b 50%,#8a1a16 100%)!important;border:2px solid var(--altin)}
+.yb-hero p{color:#f1dcc4!important}
+.yb-hero .rozet{background:#fbf3ea;color:var(--kahve2)}
+.yb-susler i::after{--c:var(--altin)}
+.yb-bolum{background:linear-gradient(180deg,#f6e4d2,#fbf3ea);border:1px solid var(--cizgi)}
+.yb-isiklar{background:
+ radial-gradient(circle at 10px 6px,#e9c46a 0 3px,transparent 4px) 0 0/60px 12px repeat-x,
+ radial-gradient(circle at 30px 6px,#b3121b 0 3px,transparent 4px) 0 0/60px 12px repeat-x,
+ radial-gradient(circle at 50px 6px,#fff3dc 0 3px,transparent 4px) 0 0/60px 12px repeat-x}
