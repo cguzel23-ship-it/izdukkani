@@ -94,6 +94,20 @@ function bul(q){q=norm(q).trim();if(!q)return [];var t=q.split(/\s+/);return P.f
 function ara(){var q=new URLSearchParams(location.search).get('q')||'';document.querySelectorAll('[data-arama] input').forEach(function(i){i.value=q;});var s=bul(q);title('Ürün Ara | İz Dükkanı');
  return kirinti([['Arama',null]])+'<section class="kap bolum ilk"><div class="bolum-bas"><div><h1>'+(q?'“'+e(q)+'” için sonuçlar':'Arama')+'</h1><p class="alt-baslik">'+s.length+' ürün</p></div></div>'+(s.length?izgara(s):'<p>Eşleşen ürün bulunamadı. <a class="tumu" href="/urunler/">Tüm ürünler</a></p>')+'</section>';}
 function iletisim(){title('İletişim | İz Dükkanı');return kirinti([['İletişim',null]])+'<section class="kap bolum ilk iletisim"><h1>İletişim</h1><p>Sipariş, fiyat ve kazıma önizlemesi için bize WhatsApp\'tan yazın. Ürün kodunu ve kazınacak isim/logoyu iletmeniz yeterli.</p><div class="u-btnlar"><a class="btn btn-wa btn-buyuk" href="'+wal('Merhaba, sipariş vermek istiyorum.')+'" target="_blank" rel="noopener">'+IC.wa+' WhatsApp: 0506 912 83 80</a><a class="btn btn-acik btn-buyuk" href="https://www.instagram.com/izdukkani/" target="_blank" rel="noopener">Instagram: @izdukkani</a></div></section>';}
+var EG_URUN=[
+ ['EKYS 15 Deneme Seti','PDF · 15 deneme · 1.200 soru · 233 sayfa','299','349','https://www.shopier.com/cgokulu/53098921',''],
+ ['EKYS Tam Paket','Çıkmış Sorular + 15 Deneme + Konu Özetleri + Genel Kültür Notları + hediye site erişimi','599','1.146','https://cgakademi.com/magaza','En kapsamlı'],
+ ['Konu Anlatımı + Testler','Site erişimi · erişim kodu e-postayla gelir','199','','https://cgakademi.com/magaza',''],
+ ['EKYS Konu Özetleri','PDF · 35 sayfa','149','199','https://cgakademi.com/magaza',''],
+ ['Genel Kültür Notları','PDF · 65 sayfa','149','199','https://cgakademi.com/magaza',''],
+ ['EKYS Çıkmış Sorular 2021–2026','245 soru · ücretsiz indirme','0','','https://cgakademi.com/magaza','Ücretsiz']];
+function egitim(){title('Eğitim Materyalleri: CG Akademi EKYS 2027 | İz Dükkanı','CG Akademi EKYS 2027 hazırlık materyalleri: deneme seti, konu özetleri, genel kültür notları ve ücretsiz çıkmış sorular.');
+ var kart=function(u){var ucretsiz=u[2]==='0';
+  return '<div class="eg-kart">'+(u[5]?'<span class="eg-etiket'+(ucretsiz?' eg-ucretsiz':'')+'">'+e(u[5])+'</span>':'')+'<h3>'+e(u[0])+'</h3><p>'+e(u[1])+'</p><div class="eg-fiyat">'+(ucretsiz?'<b>Ücretsiz</b>':'<b>'+e(u[2])+' TL</b>'+(u[3]?' <s>'+e(u[3])+' TL</s>':''))+'</div><a class="btn '+(ucretsiz?'btn-acik':'btn-ana')+' tam" href="'+e(u[4])+'" target="_blank" rel="noopener">'+(ucretsiz?'Ücretsiz indir':'Satın al')+'</a></div>';};
+ return kirinti([['Eğitim Materyalleri',null]])
+ +'<section class="kap bolum ilk eg-hero"><span class="rozet">CG Akademi</span><h1>EKYS 2027 hazırlık materyalleri</h1><p>CG Akademi, Eğitim Kurumları Yöneticiliği Sınavı\'na (EKYS) hazırlananlar için deneme, özet ve not hazırlar. Sınav tarihi: <b>21 Şubat 2027</b>.</p><div class="u-btnlar"><a class="btn btn-ana btn-buyuk" href="https://cgakademi.com" target="_blank" rel="noopener">cgakademi.com</a><a class="btn btn-acik btn-buyuk" href="https://www.youtube.com/@cgakademi" target="_blank" rel="noopener">YouTube: CG Akademi EKYS 2027</a></div></section>'
+ +'<section class="kap bolum"><div class="bolum-bas"><h2>Ürünler</h2></div><div class="eg-izgara">'+EG_URUN.map(kart).join('')+'</div><p class="eg-not">Ödemeler Shopier üzerinden güvenle alınır.</p></section>'
+ +'<section class="kap bolum"><div class="bolum-bas"><h2>Ücretsiz: Beklenen Sorular serisi</h2></div><p>YouTube\'da her biri 50 özgün soru ve sesli çözümden oluşan üç bölüm. Çıkma ihtimali yüksek konulara odaklanır.</p><div class="eg-seri"><span>Maarif Modeli</span><span>Mevzuat 1</span><span>Mevzuat 2</span></div><p><a class="btn btn-acik" href="https://www.youtube.com/@cgakademi" target="_blank" rel="noopener">Videoları izle</a></p></section>';}
 function bulunamadi(){title('Sayfa bulunamadı | İz Dükkanı');return '<section class="kap bolum ilk"><h1>Sayfa bulunamadı</h1><p><a class="btn btn-ana" href="/">Ana sayfaya dön</a></p></section>';}
 
 function rota(){
@@ -103,6 +117,7 @@ function rota(){
  else if(path==='/yeni-urunler/')h=liste('Yeni Eklenenler','Kataloğa son eklenen ürünler.',P.slice().sort(function(a,b){return b.n-a.n;}).slice(0,60),[['Yeni Eklenenler',null]]);
  else if(path==='/ara/')h=ara();
  else if(path==='/iletisim/')h=iletisim();
+ else if(path==='/egitim/')h=egitim();
  else if(path==='/sepet/')h=sepetSayfa();
  else if(path==='/yilbasi/')h=liste('Yılbaşı Hediyeleri','İsim ve logo kazımalı yılbaşı hediyeleri',yilbasi(),[['Yılbaşı Hediyeleri',null]]);
  else if((m=path.match(/^\/kategori\/([^\/]+)\/$/))){var c=catBySlug(m[1]);

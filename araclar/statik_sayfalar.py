@@ -24,6 +24,7 @@ SABIT = {
     "urunler": ("Tüm Ürünler | İz Dükkanı", "İsim ve logo kazımalı tüm ürünler: termos, kalem seti, ajanda, powerbank ve kurumsal hediyeler."),
     "yeni-urunler": ("Yeni Eklenenler | İz Dükkanı", "Kataloğa son eklenen kişiye özel hediye ve promosyon ürünleri."),
     "yilbasi": ("Yılbaşı Hediyeleri | İz Dükkanı", "İsim ve logo kazımalı yılbaşı hediyeleri. Anneye, babaya, öğretmene, ekibe."),
+    "egitim": ("Eğitim Materyalleri: CG Akademi EKYS 2027 | İz Dükkanı", "CG Akademi EKYS 2027 hazırlık materyalleri: deneme seti, konu özetleri, genel kültür notları ve ücretsiz çıkmış sorular."),
     "iletisim": ("İletişim | İz Dükkanı", "İz Dükkanı iletişim: WhatsApp 0506 912 83 80, Instagram @izdukkani."),
 }
 
