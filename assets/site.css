@@ -239,3 +239,14 @@ h1,h2,h3,.kart-ad,.sp-ad,.grup-ad{color:var(--kahve)}
  radial-gradient(circle at 10px 6px,#e9c46a 0 3px,transparent 4px) 0 0/60px 12px repeat-x,
  radial-gradient(circle at 30px 6px,#b3121b 0 3px,transparent 4px) 0 0/60px 12px repeat-x,
  radial-gradient(circle at 50px 6px,#fff3dc 0 3px,transparent 4px) 0 0/60px 12px repeat-x}
+
+/* Eğitim (CG Akademi) */
+.eg-hero h1{margin:12px 0 8px}.eg-hero p{max-width:640px;color:var(--z700)}
+.eg-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.eg-kart{position:relative;display:flex;flex-direction:column;border:1px solid var(--cizgi,var(--z200));border-radius:20px;padding:18px;background:#fff}
+.eg-kart h3{margin:0 0 6px;font-size:17px}.eg-kart p{margin:0 0 12px;font-size:14px;color:var(--z600);flex:1}
+.eg-fiyat b{font-size:20px;color:var(--marka)}.eg-fiyat s{color:var(--z400);font-size:14px;margin-left:6px}
+.eg-etiket{position:absolute;top:-10px;right:14px;background:var(--marka);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+.eg-etiket.eg-ucretsiz{background:var(--wa)}
+.eg-not{font-size:13px;color:var(--z500);margin-top:14px}
+.eg-seri{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.eg-seri span{border:1px solid var(--altin,var(--z300));border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
