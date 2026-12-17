@@ -96,10 +96,10 @@ function ara(){var q=new URLSearchParams(location.search).get('q')||'';document.
 function iletisim(){title('İletişim | İz Dükkanı');return kirinti([['İletişim',null]])+'<section class="kap bolum ilk iletisim"><h1>İletişim</h1><p>Sipariş, fiyat ve kazıma önizlemesi için bize WhatsApp\'tan yazın. Ürün kodunu ve kazınacak isim/logoyu iletmeniz yeterli.</p><div class="u-btnlar"><a class="btn btn-wa btn-buyuk" href="'+wal('Merhaba, sipariş vermek istiyorum.')+'" target="_blank" rel="noopener">'+IC.wa+' WhatsApp: 0506 912 83 80</a><a class="btn btn-acik btn-buyuk" href="https://www.instagram.com/izdukkani/" target="_blank" rel="noopener">Instagram: @izdukkani</a></div></section>';}
 var EG_URUN=[
  ['EKYS 15 Deneme Seti','PDF · 15 deneme · 1.200 soru · 233 sayfa','299','349','https://www.shopier.com/cgokulu/53098921',''],
- ['EKYS Tam Paket','Çıkmış Sorular + 15 Deneme + Konu Özetleri + Genel Kültür Notları + hediye site erişimi','599','1.146','https://cgakademi.com/magaza','En kapsamlı'],
- ['Konu Anlatımı + Testler','Site erişimi · erişim kodu e-postayla gelir','199','','https://cgakademi.com/magaza',''],
- ['EKYS Konu Özetleri','PDF · 35 sayfa','149','199','https://cgakademi.com/magaza',''],
- ['Genel Kültür Notları','PDF · 65 sayfa','149','199','https://cgakademi.com/magaza',''],
+ ['EKYS Tam Paket','Çıkmış Sorular + 15 Deneme + Konu Özetleri + Genel Kültür Notları + hediye site erişimi','599','1.146','https://www.shopier.com/cgokulu/53098978','En kapsamlı'],
+ ['Konu Anlatımı + Testler','Site erişimi · erişim kodu e-postayla gelir','199','','https://www.shopier.com/cgokulu/53100857',''],
+ ['EKYS Konu Özetleri','PDF · 35 sayfa','149','199','https://www.shopier.com/cgokulu/53098908',''],
+ ['Genel Kültür Notları','PDF · 65 sayfa','149','199','https://www.shopier.com/cgokulu/53098927',''],
  ['EKYS Çıkmış Sorular 2021–2026','245 soru · ücretsiz indirme','0','','https://cgakademi.com/magaza','Ücretsiz']];
 function egitim(){title('Eğitim Materyalleri: CG Akademi EKYS 2027 | İz Dükkanı','CG Akademi EKYS 2027 hazırlık materyalleri: deneme seti, konu özetleri, genel kültür notları ve ücretsiz çıkmış sorular.');
  var kart=function(u){var ucretsiz=u[2]==='0';
