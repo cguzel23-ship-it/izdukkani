@@ -250,3 +250,9 @@ h1,h2,h3,.kart-ad,.sp-ad,.grup-ad{color:var(--kahve)}
 .eg-etiket.eg-ucretsiz{background:var(--wa)}
 .eg-not{font-size:13px;color:var(--z500);margin-top:14px}
 .eg-seri{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.eg-seri span{border:1px solid var(--altin,var(--z300));border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.eg-sayilar{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0 4px;font-size:14px;color:var(--z600)}.eg-sayilar b{font-size:20px;color:var(--marka);margin-right:4px}
+.eg-vizgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.eg-video{display:flex;flex-direction:column;gap:8px;border:1px solid var(--cizgi,var(--z200));border-radius:16px;padding:8px;background:#fff}
+.eg-vgorsel{display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--krem,var(--z100))}.eg-vgorsel img{width:100%;height:100%;object-fit:cover;display:block}
+.eg-vad{font-size:14px;font-weight:600;padding:0 4px 4px}
+.eg-vgorsel img{color:transparent;font-size:0}
