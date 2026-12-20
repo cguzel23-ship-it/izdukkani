@@ -114,6 +114,11 @@ def main():
                     "availability": "https://schema.org/InStock" if stok > 0 else "https://schema.org/BackOrder",
                     "itemCondition": "https://schema.org/NewCondition",
                     "seller": {"@type": "Organization", "name": "İz Dükkanı"},
+                    "hasMerchantReturnPolicy": {
+                        "@type": "MerchantReturnPolicy",
+                        "applicableCountry": "TR",
+                        "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                    },
                 },
             }
         urller.append(sayfa(sablon, "/urun/%s/" % slug, b, a, resim, icerik, jsonld))
