@@ -19,6 +19,7 @@ import shutil
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://izdukkani.com"
 UCRETSIZ_KARGO = 1000  # TL ve üzeri ücretsiz kargo
+KARGO_UCRETI = "60"  # TL, 1000 TL altı
 T = "https://tempromosyon.com/catalog/stokkart/560x694/"
 
 SABIT = {
@@ -122,10 +123,11 @@ def main():
                     },
                 },
             }
-        if jsonld and float(fiyat) >= UCRETSIZ_KARGO:
+        if jsonld:
+            ucret = "0" if float(fiyat) >= UCRETSIZ_KARGO else KARGO_UCRETI
             jsonld["offers"]["shippingDetails"] = {
                 "@type": "OfferShippingDetails",
-                "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "TRY"},
+                "shippingRate": {"@type": "MonetaryAmount", "value": ucret, "currency": "TRY"},
                 "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "TR"},
                 "deliveryTime": {
                     "@type": "ShippingDeliveryTime",
