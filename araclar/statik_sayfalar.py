@@ -18,6 +18,7 @@ import shutil
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://izdukkani.com"
+UCRETSIZ_KARGO = 1000  # TL ve üzeri ücretsiz kargo
 T = "https://tempromosyon.com/catalog/stokkart/560x694/"
 
 SABIT = {
@@ -119,6 +120,17 @@ def main():
                         "applicableCountry": "TR",
                         "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
                     },
+                },
+            }
+        if jsonld and float(fiyat) >= UCRETSIZ_KARGO:
+            jsonld["offers"]["shippingDetails"] = {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "TRY"},
+                "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "TR"},
+                "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+                    "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"},
                 },
             }
         urller.append(sayfa(sablon, "/urun/%s/" % slug, b, a, resim, icerik, jsonld))
