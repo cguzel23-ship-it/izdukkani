@@ -18,6 +18,8 @@ import shutil
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://izdukkani.com"
+UCRETSIZ_KARGO = 1000  # TL ve üzeri ücretsiz kargo
+KARGO_UCRETI = "60"  # TL, 1000 TL altı
 T = "https://tempromosyon.com/catalog/stokkart/560x694/"
 
 SABIT = {
@@ -33,7 +35,7 @@ def gorsel(u):
     return T + u[1:] if u.startswith("~") else u
 
 
-def sayfa(sablon, yol, baslik, aciklama, resim=None, icerik=None):
+def sayfa(sablon, yol, baslik, aciklama, resim=None, icerik=None, jsonld=None):
     s = sablon
     b, a = html.escape(baslik), html.escape(aciklama)
     url = SITE + yol
@@ -47,6 +49,8 @@ def sayfa(sablon, yol, baslik, aciklama, resim=None, icerik=None):
     if icerik:
         s = s.replace('<div id="uygulama"><div class="kap bolum ilk"><p>Yükleniyor…</p></div></div>',
                       '<div id="uygulama"><div class="kap bolum ilk">%s</div></div>' % icerik, 1)
+    if jsonld:
+        s = s.replace("</head>", '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/"), 1)
     hedef = os.path.join(KOK, yol.strip("/"), "index.html")
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
     with open(hedef, "w", encoding="utf-8") as f:
@@ -93,7 +97,45 @@ def main():
         icerik = "<h1>%s</h1><p>Ürün kodu: %s</p>" % (html.escape(ad), html.escape(kod))
         if info:
             icerik += "<ul>%s</ul>" % "".join("<li>%s</li>" % html.escape(i) for i in info)
-        urller.append(sayfa(sablon, "/urun/%s/" % slug, b, a, resim, icerik))
+        jsonld = None
+        if fiyat:
+            stok = sum(int(x[1]) for yer in p[9] for x in yer[1] if str(x[1]).isdigit())
+            jsonld = {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "name": ad,
+                "sku": kod,
+                "description": a,
+                "image": [gorsel(r) for r in resimler] or [SITE + "/assets/logo.png"],
+                "url": SITE + "/urun/%s/" % slug,
+                "offers": {
+                    "@type": "Offer",
+                    "url": SITE + "/urun/%s/" % slug,
+                    "price": fiyat,
+                    "priceCurrency": "TRY",
+                    "availability": "https://schema.org/InStock" if stok > 0 else "https://schema.org/BackOrder",
+                    "itemCondition": "https://schema.org/NewCondition",
+                    "seller": {"@type": "Organization", "name": "İz Dükkanı"},
+                    "hasMerchantReturnPolicy": {
+                        "@type": "MerchantReturnPolicy",
+                        "applicableCountry": "TR",
+                        "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+                    },
+                },
+            }
+        if jsonld:
+            ucret = "0" if float(fiyat) >= UCRETSIZ_KARGO else KARGO_UCRETI
+            jsonld["offers"]["shippingDetails"] = {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {"@type": "MonetaryAmount", "value": ucret, "currency": "TRY"},
+                "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "TR"},
+                "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+                    "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"},
+                },
+            }
+        urller.append(sayfa(sablon, "/urun/%s/" % slug, b, a, resim, icerik, jsonld))
 
     bugun = datetime.date.today().isoformat()
     with open(os.path.join(KOK, "sitemap.xml"), "w", encoding="utf-8") as f:
